@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday, Batty! 💖</title>
+  <style>
+    :root{
+      --bg:#fff0f6;
+      --card:#fff0f3;
+      --accent:#ff6fa3;
+      --accent-2:#ff88b8;
+      --soft:#ffeef7;
+      --text:#3b2b2b;
+      --shadow: rgba(200,120,160,0.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--bg),#fff7fb);font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:var(--text)}
+
+    .card{width:940px;max-width:96vw;background:linear-gradient(180deg,var(--card),#fff7fb);border-radius:26px;box-shadow:0 18px 48px var(--shadow);overflow:hidden;position:relative;padding:28px;display:grid;grid-template-columns:420px 1fr;gap:20px}
+
+    /* left column */
+    .left{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+
+    .balloons{position:relative;width:260px;height:240px;margin-bottom:8px}
+    .balloon{position:absolute;width:72px;height:96px;border-radius:60% 60% 55% 55%;transform-origin:center bottom}
+    .b1{left:12%;top:6%;background:linear-gradient(180deg,#ffd1e6,#ff7aa8);animation:float 4s ease-in-out infinite}
+    .b2{left:46%;top:8%;background:linear-gradient(180deg,#ffe1f3,#ff95c4);animation:float 3.6s ease-in-out infinite}
+    .b3{left:72%;top:2%;background:linear-gradient(180deg,#fff2f8,#ffb1d0);animation:float 4.6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+
+    /* realistic cake using SVG */
+    .cake-wrap{margin-top:6px;text-align:center}
+    .cake-svg{width:200px;height:150px;display:block;margin:0 auto;filter:drop-shadow(0 8px 18px rgba(255,150,190,0.12))}
+    .cake-caption{margin-top:8px;font-size:13px;color:#7a475f}
+
+    .controls{margin-top:14px;display:flex;gap:10px;align-items:center}
+    .play-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;color:white;font-weight:700;box-shadow:0 10px 28px rgba(255,120,160,0.18);cursor:pointer;border:0}
+    .open-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-radius:12px;color:var(--accent);font-weight:700;cursor:pointer;box-shadow:0 6px 18px var(--shadow);border:0}
+
+    /* right column */
+    .right{padding:6px 10px;display:flex;flex-direction:column;justify-content:center}
+    h1{font-size:34px;margin:6px 0 6px;color:var(--accent);letter-spacing:0.4px}
+    p.lead{margin:0 0 14px;font-size:15px;color:#6b4352}
+
+    .gift{width:150px;height:150px;background:linear-gradient(180deg,#ffb8d1,#ff90c6);border-radius:18px;position:relative;box-shadow:0 12px 28px var(--shadow);cursor:pointer;transition:transform .18s ease;display:flex;align-items:center;justify-content:center}
+    .gift:hover{transform:translateY(-6px)}
+    .ribbon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .ribbon::before{content:'';width:76%;height:26px;background:linear-gradient(90deg,#ffd3ea,#ff9fc4);position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);border-radius:8px}
+    .bow{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:56px;height:36px}
+    .bow::before,.bow::after{content:'';position:absolute;width:26px;height:36px;border-radius:14px;background:linear-gradient(90deg,#ffd3ea,#ff9fc4)}
+    .bow::before{left:-12px;transform:rotate(-26deg)}
+    .bow::after{right:-12px;transform:rotate(26deg)}
+
+    .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,10,12,0.32);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .22s}
+    .overlay.open{opacity:1;pointer-events:auto}
+    .letter{width:720px;max-width:94vw;background:linear-gradient(180deg,#fff,#fff6fb);border-radius:18px;padding:26px;box-shadow:0 22px 72px rgba(120,60,100,0.18);position:relative}
+    .close-x{position:absolute;right:14px;top:10px;cursor:pointer;font-size:20px;color:#8a4c68}
+    .message{font-size:18px;line-height:1.6;color:#5b3742;min-height:160px;white-space:pre-wrap}
+
+    #confettiCanvas{position:fixed;left:0;top:0;pointer-events:none}
+
+    /* cute floating hearts background */
+    .heart-bg{position:absolute;inset:0;pointer-events:none}
+    .heart{position:absolute;opacity:0;transform:translateY(0);animation:heartFloat linear infinite}
+    @keyframes heartFloat{0%{opacity:0;transform:translateY(0) scale(.9)}10%{opacity:1}100%{opacity:0;transform:translateY(-320px) scale(1.05)}}
+
+    @media (max-width:880px){.card{grid-template-columns:1fr;gap:12px;padding:18px}.left{order:2}.right{order:1}}    
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div class="heart-bg" aria-hidden>
+    <div class="heart" style="left:8%;bottom:6%;animation-duration:7s;font-size:22px">💗</div>
+    <div class="heart" style="left:28%;bottom:10%;animation-duration:6s;font-size:18px">💞</div>
+    <div class="heart" style="left:64%;bottom:4%;animation-duration:8s;font-size:24px">💗</div>
+    <div class="heart" style="left:80%;bottom:12%;animation-duration:5.6s;font-size:20px">💓</div>
+  </div>
+
+  <div class="card" role="main" aria-label="Birthday card for Batty">
+    <div class="left">
+      <div class="balloons" aria-hidden>
+        <div class="balloon b1"></div>
+        <div class="balloon b2"></div>
+        <div class="balloon b3"></div>
+      </div>
+
+      <div class="cake-wrap">
+        <!-- SVG realistic cake (no external images) -->
+        <svg class="cake-svg" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <defs>
+            <linearGradient id="baseGrad" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#ffd4e6"/>
+              <stop offset="100%" stop-color="#ff9fc4"/>
+            </linearGradient>
+            <linearGradient id="frost" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#fff7fb"/>
+              <stop offset="100%" stop-color="#ffeef6"/>
+            </linearGradient>
+            <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#ffb7d1" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+
+          <!-- plate -->
+          <ellipse cx="130" cy="170" rx="92" ry="18" fill="#fff4f8" opacity="0.9" />
+
+          <!-- cake base -->
+          <rect x="50" y="80" rx="18" ry="18" width="160" height="70" fill="url(#baseGrad)" filter="url(#softShadow)" />
+          <!-- frosting top layer -->
+          <path d="M60 80 q20 -18 40 0 t40 0 t40 0 v12 h-120 z" fill="url(#frost)"/>
+
+          <!-- icing drips -->
+          <path d="M60 88 q10 10 18 0 q16 14 28 0 q18 12 34 0 q18 16 40 0 v0 h-138 z" fill="#fff9fb" opacity="0.95"/>
+
+          <!-- candle group -->
+          <g transform="translate(130,62)">
+            <rect x="-30" y="-22" width="8" height="30" rx="3" fill="#ffd96a" />
+            <rect x="-6" y="-22" width="8" height="30" rx="3" fill="#ffd96a" />
+            <rect x="18" y="-22" width="8" height="30" rx="3" fill="#ffd96a" />
+            <g>
+              <circle cx="-26" cy="-30" r="7" fill="#fff2a8">
+                <animateTransform attributeName="transform" type="scale" values="1;1.12;1" dur="0.6s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="-2" cy="-30" r="7" fill="#fff2a8">
+                <animateTransform attributeName="transform" type="scale" values="1;1.08;1" dur="0.52s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="22" cy="-30" r="7" fill="#fff2a8">
+                <animateTransform attributeName="transform" type="scale" values="1;1.1;1" dur="0.58s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </g>
+
+        </svg>
+        <div class="cake-caption">Make a wish, Batty 🎂</div>
+      </div>
+
+      <div class="controls">
+        <button class="play-btn" id="playBtn" aria-pressed="false">❤️ Play music</button>
+        <button class="open-btn" id="giftBtn">🎁 Open gift</button>
+      </div>
+    </div>
+
+    <div class="right">
+      <h1>Happy Birthday, Batty! 🎉</h1>
+      <p class="lead">This is a little handmade surprise — soft, pink, and made with care. Click the gift to read your personal letter, and press Play to hear a birthday tune.</p>
+
+      <div style="margin-top:8px;display:flex;gap:12px;align-items:center">
+        <div class="gift" id="gift" title="Click to open your gift" role="button" aria-pressed="false">
+          <div class="ribbon"></div>
+          <div class="bow"></div>
+        </div>
+        <div style="flex:1">
+          <p style="margin:0;color:#6b4352" class="small">Tip: to change the tune, replace <code>birthday_song.mp3</code> in the same folder with any MP3 named the same.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:22px;display:flex;gap:12px;align-items:center">
+        <button class="play-btn" id="confettiBtn" style="background:linear-gradient(90deg,#ffd6e8,#ffb1d8)">🎊 Celebrate!</button>
+        <div class="small">Confetti + music for the big moment ✨</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal letter -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="letter" role="dialog" aria-modal="true" aria-label="Birthday letter">
+      <div class="close-x" id="closeX">✕</div>
+      <div class="message" id="message"></div>
+      <div style="margin-top:18px;text-align:right"><button class="play-btn" id="closeBtn">Close</button></div>
+    </div>
+  </div>
+
+  <!-- Audio file: put birthday_song.mp3 in same folder -->
+  <audio id="bgAudio" src="Happy Birthday (Piano Sheet Music) - Arrangement by Felix Sun (1).mp3" preload="none"></audio>
+
+  <script>
+    // Elements
+    const playBtn = document.getElementById('playBtn');
+    const bgAudio = document.getElementById('bgAudio');
+    const gift = document.getElementById('gift');
+    const overlay = document.getElementById('overlay');
+    const message = document.getElementById('message');
+    const closeX = document.getElementById('closeX');
+    const closeBtn = document.getElementById('closeBtn');
+    const confettiBtn = document.getElementById('confettiBtn');
+    const giftBtn = document.getElementById('giftBtn');
+
+    // State
+    let playing=false; let letterOpened=false; let confettiPieces=[]; let confettiRAF=null;
+
+    // Play/pause music
+    playBtn.addEventListener('click', ()=>{
+      if(!playing){ bgAudio.currentTime=0; bgAudio.play().catch(()=>{}); playing=true; playBtn.textContent='💖 Pause music'; playBtn.setAttribute('aria-pressed','true'); }
+      else { bgAudio.pause(); playing=false; playBtn.textContent='❤️ Play music'; playBtn.setAttribute('aria-pressed','false'); }
+    });
+
+    // Prevent autoplay blocking issues: unlock playback after user gesture
+    ['click','keydown','touchstart'].forEach(ev => window.addEventListener(ev, ()=>{}, { once:true }));
+
+    // Open letter (only once) with cleaned typewriter
+    function openLetter(){
+      if(letterOpened) return; // only once
+      letterOpened=true;
+      overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
+      giftBtn.disabled = true; gift.setAttribute('aria-pressed','true');
+
+      const lines = [
+        "Hey Batty —",
+        "Happy Birthday!! 🎉\nI hope today sparkles like you do. You make everything brighter — your kindness, your laughs, and your wild, wonderful energy.",
+        "I made this little surprise to remind you: you’re loved, appreciated, and absolutely unforgettable.\nWishing you a year full of tiny joys and big adventures. 💖",
+        "Big hug,"
+      ];
+
+      message.textContent='';
+      let idxLine=0, idxChar=0;
+      function step(){
+        if(idxLine>=lines.length) return;
+        const line = lines[idxLine];
+        // compose text so far
+        const previous = lines.slice(0, idxLine).join('\n');
+        const typed = line.slice(0, idxChar);
+        message.textContent = previous + (previous ? '\n' : '') + typed;
+        if(idxChar < line.length){ idxChar++; setTimeout(step, 28 + Math.random()*36); }
+        else { idxLine++; idxChar=0; setTimeout(step, 220); }
+      }
+      step();
+
+      // start small hearts near the overlay
+      startHearts();
+    }
+
+    gift.addEventListener('click', openLetter);
+    giftBtn.addEventListener('click', openLetter);
+
+    closeX.addEventListener('click', closeLetter);
+    closeBtn.addEventListener('click', closeLetter);
+    overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeLetter(); });
+    function closeLetter(){ overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); stopHearts(); }
+
+    // Confetti system
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+    function launchConfetti(){
+      confettiPieces = [];
+      const count = 90;
+      for(let i=0;i<count;i++){
+        confettiPieces.push({x: Math.random()*canvas.width, y: -20 - Math.random()*200, vx:(Math.random()-0.5)*4, vy:2+Math.random()*4, r:6+Math.random()*8, rot:Math.random()*360, c: ['#ff9fc4','#ffd6e8','#ffe1f3','#ffb1d8'][Math.floor(Math.random()*4)]});
+      }
+      if(!confettiRAF) animateConfetti();
+    }
+
+    function animateConfetti(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      confettiPieces.forEach(p=>{
+        p.x+=p.vx; p.y+=p.vy; p.vy+=0.05; p.rot+=3;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*0.6);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p=>p.y < canvas.height+200);
+      if(confettiPieces.length>0) confettiRAF = requestAnimationFrame(animateConfetti); else { cancelAnimationFrame(confettiRAF); confettiRAF=null; }
+    }
+
+    confettiBtn.addEventListener('click', ()=>{ launchConfetti(); if(!playing){ bgAudio.currentTime=0; bgAudio.play().catch(()=>{}); playing=true; playBtn.textContent='💖 Pause music'; } });
+
+    // small hearts around the letter
+    let heartsInterval=null;
+    function startHearts(){ if(heartsInterval) return; heartsInterval = setInterval(()=>{
+      const el = document.createElement('div'); el.className='heart'; el.style.left = (10 + Math.random()*80)+'%'; el.style.bottom = (6 + Math.random()*20)+'%'; el.style.fontSize = (16 + Math.random()*28) + 'px'; el.style.animationDuration = (4 + Math.random()*4)+'s'; el.textContent = ['💗','💞','💓','💘'][Math.floor(Math.random()*4)]; document.body.appendChild(el);
+      setTimeout(()=>el.remove(),7000);
+    }, 240); }
+    function stopHearts(){ clearInterval(heartsInterval); heartsInterval=null; }
+
+    // accessibility: keyboard
+    window.addEventListener('keydown',(e)=>{ if((e.key===' '||e.key==='Enter') && !letterOpened){ openLetter(); } if(e.key==='Escape'){ closeLetter(); } });
+
+    // small friendly note: if audio doesn't play automatically, replace the file or click play
+  </script>
+</body>
+</html>
